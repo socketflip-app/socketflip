@@ -299,3 +299,10 @@ model, Android version, what kind of app you use it with (game, chat, browser...
 and what happened. **Check setup > Copy report** gives you most of that in one
 paste, and **Check setup > Report a problem** opens a new issue in your browser with
 the report already filled in. There is no need to name the app.
+
+### Was AI used to make SocketFlip?
+
+Yes, as a helper. I'm one developer building this in my spare time, and AI tools
+are what let me ship the app, the website and the docs instead of leaving it on
+my own phone. I use SocketFlip nearly every day myself, so it gets real use
+before every release. The full source is on GitHub if you want to check it.
