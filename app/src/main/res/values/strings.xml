@@ -35,7 +35,7 @@
     <string name="always_on">SocketFlip is set as your Always-on VPN. It is not meant to be, and it stops your other VPN apps working. Tap here, then SocketFlip\'s gear icon, and turn Always-on VPN off.</string>
     <string name="tip_line">SocketFlip is free and always will be. If it saves you time and you\'d like to buy me a drink, it\'s greatly appreciated.</string>
     <string name="tip_button">Donate</string>
-    <string name="tip_prompt">Enjoying SocketFlip? It is free, open source and ad-free. If it has saved you some time, a small tip really helps.</string>
+    <string name="tip_prompt">Enjoying SocketFlip? It\'s free, open source and ad-free. If it\'s saved you some time and you\'d like to buy me a drink, it\'s greatly appreciated. Tips go towards the website and the evenings spent on new versions.</string>
     <string name="tip_not_now">Not now</string>
     <string name="tip_choose">Thank you! How would you like to give?</string>
     <string name="tip_stripe">Card or Google Pay</string>
@@ -239,7 +239,7 @@
     <string name="shortcut_hide">Hide button</string>
     <string name="settings_emergency">Emergency restart</string>
     <string name="settings_hold_restart">Hold the button to restart</string>
-    <string name="settings_hold_restart_help">Rest a finger on the button for about a second to get the same restart question at any time, without a flip first. Dragging still moves the button, and it always asks first.</string>
+    <string name="settings_hold_restart_help">Rest a finger on the button for about a second to get the same restart question at any time, without a flip first. With the flip counter on it also has +1, to count a disconnect SocketFlip did not cause, and Reset count. Dragging still moves the button, and it always asks first.</string>
     <string name="settings_counter_heading">Flip counter</string>
     <string name="settings_counter">Count flips each game</string>
     <plurals name="settings_counter_limit">
@@ -252,7 +252,7 @@
         <item quantity="other">New game after %1$d minutes with no flip</item>
     </plurals>
     <string name="settings_counter_gap_name">New game after</string>
-    <string name="settings_counter_help">Some games remove a player after too many reconnects in one match. The button shows the count, emergency restarts included: amber one before the limit, red at it. Past the limit a tap only warns, and a second tap flips. SocketFlip cannot see when a game ends, so the count starts again after the time above with no flip, or with New game in the notification.</string>
+    <string name="settings_counter_help">Some games remove a player after too many reconnects in one match. The button shows the count, emergency restarts included: amber one before the limit, red at it. Past the limit a tap only warns, and a second tap flips. SocketFlip cannot see when a game ends, so the count starts again after the time above with no flip, or with New game in the notification. If the app drops by itself, +1 in the restart question counts that too, and Reset count there does the same as New game.</string>
     <plurals name="a11y_minutes">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
@@ -267,6 +267,9 @@
     <string name="restart_app">Restart %1$s</string>
     <string name="restart_go">Restart</string>
     <string name="restart_cancel">Cancel</string>
+    <string name="count_add">+1 (%1$d of %2$d)</string>
+    <string name="a11y_count_add">Count one more disconnect, %1$d of %2$d so far</string>
+    <string name="count_reset">Reset count</string>
     <string name="restart_force">Open App info (Force stop)</string>
     <string name="restart_force_pick">Which app?</string>
     <string name="restart_cannot_ask">SocketFlip could not ask first, so nothing was restarted. Close the app yourself, or use Force stop in its App info.</string>

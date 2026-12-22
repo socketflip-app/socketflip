@@ -1,0 +1,1 @@
+Count a disconnect you did not cause: the restart question now has +1 in the top left corner, which adds one to the flip counter, and Reset count in the top right for a new game. Neither restarts or flips anything. Turn on Hold the button to restart in Settings to reach them at any time. They only show while the flip counter is on.

@@ -20,6 +20,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 
 /**
  * Colours of the emergency restart question. Pure, so the unit tests can check
@@ -61,7 +62,10 @@ data class RestartColors(
  * game: a short title and exactly two big buttons, a filled red Restart and a
  * plain Cancel. Back and a tap outside the dialog both cancel. With several
  * target apps and none known to be on screen, it lists one Restart button per app
- * instead, still with Cancel. Drawn as an overlay so the app underneath stays put.
+ * instead, still with Cancel. With the flip counter on, two smaller plain buttons sit
+ * in the top corners, above the title and well away from Restart: +1 counts a
+ * disconnect SocketFlip did not cause, Reset count starts a new game. Neither
+ * touches the app. Drawn as an overlay so the app underneath stays put.
  *
  * Throws if the system refuses the overlay window; the caller then restarts nothing.
  */
@@ -122,6 +126,31 @@ object RestartDialog {
             background = GradientDrawable().apply {
                 cornerRadius = dp(24).toFloat()
                 setColor(c.background)
+            }
+            if (Prefs.flipCounter(context)) {
+                val count = FlipVpnService.flipsThisMatch(context)
+                val limit = Prefs.flipLimit(context)
+                fun corner(text: String, onClick: () -> Unit) = button(text, filled = false, onClick).apply {
+                    // Shrinks to fit: at the largest font sizes the label would be cut off.
+                    setAutoSizeTextTypeUniformWithConfiguration(8, 16, 1, TypedValue.COMPLEX_UNIT_SP)
+                    minHeight = 0
+                    minimumHeight = 0
+                    setPadding(dp(8), 0, dp(8), 0)
+                }
+                // +1 is the one used most, so it gets the corner furthest from Restart.
+                val add = corner(context.getString(R.string.count_add, count, limit)) {
+                    FlipVpnService.countReconnect(context)
+                }
+                add.contentDescription = context.getString(R.string.a11y_count_add, count, limit)
+                val reset = corner(context.getString(R.string.count_reset)) {
+                    FlipVpnService.newMatch()
+                    Toast.makeText(context, R.string.new_match_done, Toast.LENGTH_SHORT).show()
+                }
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(add, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginEnd = dp(12) })
+                    addView(reset, LinearLayout.LayoutParams(0, dp(48), 1f).apply { marginStart = dp(12) })
+                }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = dp(24) })
             }
             addView(title, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }

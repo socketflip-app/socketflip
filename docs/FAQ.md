@@ -141,7 +141,9 @@ browser...).
 If the app stays stuck and you would have to restart it anyway, turn on
 **Settings > Emergency restart**. While the cooldown runs, the button turns into a
 red **!**; tap it and SocketFlip asks "Restart (app name)?" with two big buttons,
-**Restart** and **Cancel** (Back or a tap outside also cancels). Restart closes the
+**Restart** and **Cancel** (Back or a tap outside also cancels). With the flip
+counter on, two smaller buttons in the top corners, **+1** and **Reset count**,
+change only the count. Restart closes the
 app's screens and opens it again, and most games start fresh. If SocketFlip cannot
 ask, it restarts nothing. If an app survives that, **Settings > Open App info
 (Force stop)** opens its App info page with the Force stop button. (Android does
@@ -152,6 +154,13 @@ allow **Settings > Apps > SocketFlip > Other permissions > Open new windows whil
 running in the background** (the name varies a little between MIUI and HyperOS
 versions). Android cannot tell SocketFlip whether it is allowed, so **Check setup**
 shows a row for it on those phones, with a **Fix** button that opens the page.
+
+### The app dropped by itself and the flip counter missed it
+
+SocketFlip cannot see a disconnect it did not cause. Turn on **Settings > Hold the
+button to restart**, then hold the floating button for about a second and tap
+**+1** in the top left corner. It adds one to the count and does nothing else.
+**Reset count** in the top right corner starts the count again for a new game.
 
 ### The floating button disappeared
 
@@ -268,7 +277,7 @@ Yes, and it always will be. If it saves you time, tap **Donate** at the
 bottom of SocketFlip's main screen, or go to
 <https://buy.stripe.com/cNidR84Lg4pT36l35jfnO00>. The button just opens that page
 in your browser; SocketFlip itself still has no internet permission. After your
-25th flip SocketFlip shows a one-time thank-you card; **Not now** hides it for
+100th flip SocketFlip shows a one-time thank-you card; **Not now** hides it for
 good.
 
 ### Do my settings survive a new phone or a reinstall?

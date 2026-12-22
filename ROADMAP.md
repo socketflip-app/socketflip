@@ -83,6 +83,8 @@ ship. Ideas and requests are welcome in the
 - [x] Optional hold to restart: hold the button still to restart a stuck app at
       any time, after asking (dragging still moves it) (1.16)
 - [x] Stop stays reachable: the notification comes back whenever the button hides (1.16)
+- [x] Count a disconnect you did not cause: +1 in the restart question adds it to
+      the flip counter, and Reset count starts again (1.17)
 
 ## Later
 

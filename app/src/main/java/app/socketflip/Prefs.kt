@@ -83,7 +83,7 @@ object Prefs {
     const val NEW_ISSUE_URL = "$SOURCE_URL/issues/new"
 
     /** Successful flips before the one-time "enjoying it?" card appears. */
-    const val TIP_PROMPT_AFTER = 25
+    const val TIP_PROMPT_AFTER = 100
 
     @Volatile private var restoreChecked = false
 

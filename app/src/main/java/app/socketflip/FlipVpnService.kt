@@ -80,7 +80,8 @@ class FlipVpnService : VpnService() {
             MatchCount.resetIn(lastCounted, SystemClock.elapsedRealtime(), Prefs.matchGapMs(context))
 
         /**
-         * Counts one reconnect of the target. Kept even with the counter off, so
+         * Counts one reconnect of the target: a flip, a restart, or a disconnect
+         * SocketFlip did not cause, added by hand with +1. Kept even with the counter off, so
          * switching it on mid-game shows the right number. Main thread only.
          */
         fun countReconnect(context: Context) {

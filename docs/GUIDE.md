@@ -122,6 +122,12 @@ change it) and choose how many minutes with no flip start a new game (6 unless
 you change it). SocketFlip cannot see when a game ends, so that quiet gap is how
 it knows; **New game** on the notification resets the count by hand.
 
+If the app drops by itself, count that too: open the restart question (hold the
+button, with **Hold the button to restart** on, or tap the red ! during the
+cooldown) and tap **+1** in the top left corner. It only adds one to the count;
+nothing is restarted and no flip happens. **Reset count** in the top right corner
+does the same as **New game**.
+
 ### Following the target app (optional)
 
 Two settings follow which app is on screen. Both need **Usage access**, which
